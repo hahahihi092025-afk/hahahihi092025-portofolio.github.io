@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portofolio — Nama Anda</title>
+  <meta name="description" content="Portofolio personal modern, responsif, dan elegan." />
+
+  <style>
+    :root{
+      --primary:#de012d; /* biru tua */
+      --accent:#00B7C2;  /* aqua */
+      --bg:#FFFFFF;
+      --highlight:#FF7A45; /* oranye */
+      --muted:#6B7280;
+      --card-shadow: 0 6px 18px rgba(11,61,145,0.08);
+      --radius:16px;
+      --max-width:1100px;
+      --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background:var(--bg);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:24px}
+
+    /* Header */
+    header{position:sticky;top:0;background:linear-gradient(180deg, rgba(255,255,255,0.8), rgba(255,255,255,0.6));backdrop-filter: blur(6px);z-index:40}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    nav a:hover{color:var(--primary)}
+    .cta{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
+
+    /* Mobile */
+    .hamburger{display:none;background:none;border:0;font-size:20px}
+    @media (max-width:820px){nav ul{display:none}.hamburger{display:inline-flex}}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:center;padding:56px 0}
+    .hero .eyebrow{color:var(--muted);font-weight:700}
+    .hero h1{font-size:38px;margin:10px 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .hero .btns{display:flex;gap:12px}
+    .btn{padding:12px 18px;border-radius:12px;border:0;font-weight:700;cursor:pointer}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-outline{background:transparent;border:2px solid var(--primary);color:var(--primary)}
+    .profile-card{display:flex;align-items:center;gap:16px;background:linear-gradient(180deg,rgba(0,0,0,0.02),transparent);padding:18px;border-radius:20px;box-shadow:var(--card-shadow)}
+    .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:6px solid white;box-shadow:0 8px 24px rgba(11,61,145,0.12)}
+
+    @media (max-width:900px){.hero{grid-template-columns:1fr;}.profile-card{justify-content:flex-start}}
+
+    /* Sections */
+    section{padding:48px 0;border-top:1px solid rgba(15,23,42,0.03)}
+    h2{font-size:22px;margin:0 0 18px}
+
+    /* About */
+    .about{display:grid;grid-template-columns:1fr 320px;gap:32px;align-items:start}
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{background:rgba(11,61,145,0.06);padding:8px 12px;border-radius:999px;font-weight:700;color:var(--primary)}
+    @media (max-width:900px){.about{grid-template-columns:1fr}}
+
+    /* Portfolio Grid */
+    .filters{display:flex;gap:10px;margin-bottom:18px}
+    .filter-btn{padding:8px 12px;border-radius:999px;border:1px solid rgba(15,23,42,0.06);background:white;cursor:pointer}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{border-radius:12px;overflow:hidden;background:white;box-shadow:var(--card-shadow);cursor:pointer;transform:translateY(0);transition:transform .25s ease, box-shadow .25s ease}
+    .card:hover{transform:translateY(-6px)}
+    .card img{width:100%;height:190px;object-fit:cover;display:block}
+    .card .meta{padding:14px}
+    .card .meta h3{margin:0 0 6px;font-size:16px}
+    .card .meta p{margin:0;color:var(--muted);font-size:14px}
+
+    @media (max-width:1100px){.portfolio-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.portfolio-grid{grid-template-columns:1fr}}
+
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(0,183,194,0.05),transparent);box-shadow:var(--card-shadow)}
+    .service h4{margin:0 0 8px}
+    @media (max-width:900px){.services{grid-template-columns:1fr}}
+
+    /* Testimonials */
+    .testi{position:relative}
+    .testi-list{display:flex;gap:18px;overflow:hidden}
+    .testi-item{min-width:100%;padding:18px;background:linear-gradient(180deg,rgba(255,122,69,0.03),transparent);border-radius:12px}
+
+    /* Blog */
+    .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    @media (max-width:900px){.blog-grid{grid-template-columns:1fr}}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:24px}
+    .form-control{display:flex;flex-direction:column;gap:8px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(15,23,42,0.06)}
+    button[type=submit]{background:var(--primary);color:white;padding:12px;border-radius:10px;border:0;cursor:pointer}
+    @media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+
+    /* Footer */
+    footer{padding:28px 0;color:var(--muted);text-align:center}
+
+    /* Smooth appear on scroll */
+    .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:80}
+    .modal.open{display:flex}
+    .modal-card{max-width:900px;width:90%;background:white;padding:18px;border-radius:12px}
+    .close{background:none;border:0;font-size:20px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">W</div>
+        <div>
+          <div style="font-weight:800">Windidoang</div>
+          <div style="font-size:12px;color:var(--muted)">Designer & Developer</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="hamburger" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+        <ul id="menu" role="menubar">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">Tentang</a></li>
+          <li><a href="#works">Karya</a></li>
+          <li><a href="#services">Layanan</a></li>
+          <li><a href="#contact">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <a class="cta" href="#contact">Hubungi</a>
+    </div>
+    <!-- Simple mobile menu -->
+    <div id="mobileMenu" style="display:none;padding:12px;border-top:1px solid rgba(15,23,42,0.03)">
+      <a href="#home">Home</a> • <a href="#works">Karya</a> • <a href="#contact">Kontak</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div>
+        <div class="eyebrow">Halo, saya</div>
+        <h1>Windidoang — Desainer & Developer Front-end</h1>
+        <p>Sebuah portofolio website personal modern, responsif, dan elegan. Saya membuat antarmuka yang sederhana dan bermakna.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#works">Lihat Karya</a>
+          <a class="btn btn-outline" href="#contact">Hubungi</a>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+        <img class="avatar" src="img/gambarme1.jpeg" alt="Foto profil" />
+        <div>
+          <div style="font-weight:800">Windidoang</div>
+          <div style="color:var(--muted);font-size:14px">UI/UX · Front-end · Brand</div>
+          <div style="margin-top:10px;font-size:13px;color:var(--muted)">Berdomisili di Indonesia • Open to work</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about reveal">
+      <div>
+        <h2>Tentang Saya</h2>
+        <p>Saya seorang desainer dan developer front-end yang fokus membuat pengalaman pengguna yang sederhana namun bermakna. Saya menggabungkan estetika visual dengan praktik engineering yang baik untuk menghasilkan produk yang efektif.</p>
+
+        <h3 style="margin-top:18px">Skill</h3>
+        <div class="skills">
+          <span class="chip">UI Design</span>
+          <span class="chip">React</span>
+          <span class="chip">HTML & CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">Figma</span>
+        </div>
+      </div>
+
+      <div>
+        <h3>Experience</h3>
+        <div style="background:linear-gradient(180deg,rgba(11,61,145,0.03),transparent);padding:14px;border-radius:12px;box-shadow:var(--card-shadow)">
+          <strong>Web Developer Freelance</strong>
+          <div style="color:var(--muted)">2025 — Sekarang</div>
+          <p style="margin-top:10px;color:var(--muted)"> Membangun landing page responsif, optimasi performa,
+             dan kolaborasi UI/UX..</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works / Portfolio -->
+    <section id="works" class="reveal">
+      <h2>Karya</h2>
+      <div class="filters">
+        <button class="filter-btn" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="app">Aplikasi</button>
+        <button class="filter-btn" data-filter="brand">Brand</button>
+      </div>
+
+      <div class="portfolio-grid" id="portfolio">
+        <!-- Card 1 -->
+        <article class="card" data-category="web" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop&s=dummy" alt="Project 1">
+          <div class="meta">
+            <h3>Website Perusahaan A</h3>
+            <p>Landing page & sistem pemasaran.</p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card" data-category="app" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop&s=dummy" alt="Project 2">
+          <div class="meta">
+            <h3>Aplikasi Mobile/web</h3>
+            <p>UI/UX untuk aplikasi finansial.</p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card" data-category="brand" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1200&auto=format&fit=crop&s=dummy" alt="Project 3">
+          <div class="meta">
+            <h3>Branding C</h3>
+            <p>Identitas visual & guideline.</p>
+          </div>
+        </article>
+
+        <!-- Duplicate more cards to make grid -->
+        <article class="card" data-category="web" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&s=dummy" alt="Project 4">
+          <div class="meta"><h3>Platform E-commerce</h3><p>Design + front-end.</p></div>
+        </article>
+
+        <article class="card" data-category="app" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop&s=dummy" alt="Project 5">
+          <div class="meta"><h3>App Pelacakan</h3><p>Prototype & user testing.</p></div>
+        </article>
+
+        <article class="card" data-category="brand" tabindex="0">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1200&auto=format&fit=crop&s=dummy" alt="Project 6">
+          <div class="meta"><h3>Packaging Brand</h3><p>Desain kemasan & identity.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="reveal">
+      <h2>Layanan</h2>
+      <div class="services">
+        <div class="service"><h4>Desain UI/UX</h4><p>Mendesain antarmuka yang intuitif dan estetis.</p></div>
+        <div class="service"><h4>Front-end Development</h4><p>Implementasi pixel-perfect dengan performa optimal.</p></div>
+        <div class="service"><h4>Branding</h4><p>Membangun identitas visual yang konsisten.</p></div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="reveal">
+      <h2>Testimoni</h2>
+      <div class="testi" id="testi">
+        <div class="testi-list">
+          <div class="testi-item"><strong>Client A</strong><p style="color:var(--muted)">"Kerja cepat dan hasil di atas ekspektasi."</p></div>
+          <div class="testi-item"><strong>Client B</strong><p style="color:var(--muted)">"Sangat direkomendasikan untuk tim kecil hingga menengah."</p></div>
+          <div class="testi-item"><strong>Client C</strong><p style="color:var(--muted)">"Komunikasi jelas dan deliver tepat waktu."</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section class="reveal">
+      <h2>Blog</h2>
+      <div class="blog-grid">
+        <article class="card"><img src="https://images.unsplash.com/photo-1508830524289-0adcbe822b40?q=80&w=1200&auto=format&fit=crop&s=dummy" alt="blog1"><div class="meta"><h3>Design System Tips</h3><p>Persiapan design system untuk tim kecil.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&s=dummy" alt="blog2"><div class="meta"><h3>Optimasi Front-end</h3><p>Meningkatkan performa tanpa mengorbankan pengalaman.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop&s=dummy" alt="blog3"><div class="meta"><h3>Case Study: Branding</h3><p>Proses rebranding untuk klien lokal.</p></div></article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <h2>Kontak</h2>
+      <div class="contact-grid">
+        <form id="contactForm" novalidate>
+          <div class="form-control"><label for="name">Nama</label><input id="name" name="name" required></div>
+          <div class="form-control"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+          <div class="form-control"><label for="message">Pesan</label><textarea id="message" name="message" rows="5" required></textarea></div>
+          <div style="margin-top:12px"><button type="submit">Kirim Pesan</button></div>
+        </form>
+
+        <aside style="padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(11,61,145,0.03),transparent);box-shadow:var(--card-shadow)">
+          <h3>Informasi</h3>
+          <p style="color:var(--muted)">Emailme: windidoang09@gmail.com<br>Lokasi: Indonesia</p>
+          <div style="margin-top:12px"><strong>Sosial</strong><div style="margin-top:8px;color:var(--muted)">Twitter • LinkedIn • Dribbble</div></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Modal for project preview -->
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <strong id="modalTitle">Judul Proyek</strong>
+          <button class="close" id="closeModal" aria-label="Close">✕</button>
+        </div>
+        <img id="modalImage" src="" alt="project" style="width:100%;height:360px;object-fit:cover;border-radius:8px">
+        <p id="modalDesc" style="margin-top:12px;color:var(--muted)">Deskripsi proyek akan muncul di sini.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © <span id="year"></span> Nama Anda — Built with care.
+    </div>
+  </footer>
+
+  <script>
+    // Small helper: reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('visible');
+      });
+    },{threshold:0.12});
+    reveals.forEach(r=>obs.observe(r));
+
+    // Mobile menu toggle
+    const hamb = document.querySelector('.hamburger');
+    const mobile = document.getElementById('mobileMenu');
+    hamb?.addEventListener('click',()=>{
+      const expanded = hamb.getAttribute('aria-expanded') === 'true';
+      hamb.setAttribute('aria-expanded', !expanded);
+      mobile.style.display = mobile.style.display === 'none' ? 'block' : 'none';
+    });
+
+    // Portfolio filter
+    const filters = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.portfolio-grid .card');
+    filters.forEach(f=>f.addEventListener('click',()=>{
+      const key = f.dataset.filter;
+      cards.forEach(c=>{
+        if(key==='all' || c.dataset.category===key) c.style.display='block'; else c.style.display='none';
+      });
+    }));
+
+    // Card click -> modal
+    const modal = document.getElementById('modal');
+    const modalImage = document.getElementById('modalImage');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const closeModal = document.getElementById('closeModal');
+
+    cards.forEach(c=>{
+      c.addEventListener('click',()=>{
+        const img = c.querySelector('img');
+        const title = c.querySelector('h3').innerText;
+        const desc = c.querySelector('p').innerText;
+        modalImage.src = img.src;
+        modalTitle.innerText = title;
+        modalDesc.innerText = desc;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+      });
+      c.addEventListener('keypress', (e)=>{ if(e.key==='Enter') c.click(); });
+    });
+    closeModal.addEventListener('click',()=>{ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); });
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); } });
+
+    // Testimonials carousel (auto)
+    const testiList = document.querySelector('.testi-list');
+    let testiIndex = 0;
+    setInterval(()=>{
+      testiIndex = (testiIndex + 1) % 3;
+      testiList.style.transform = `translateX(-${testiIndex * 100}%)`;
+      testiList.style.transition = 'transform .6s ease';
+    },4000);
+
+    // Contact form (client-side)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      if(!name || !email || !message){ alert('Mohon isi semua field'); return; }
+      // placeholder: replace with actual endpoint
+      alert('Terima kasih, pesan Anda telah dikirim (simulasi).');
+      form.reset();
+    });
+
+    // Year
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Accessibility: focus outlines for keyboard users
+    function handleFirstTab(e){ if(e.key==='Tab') document.body.classList.add('user-is-tabbing'); window.removeEventListener('keydown',handleFirstTab); }
+    window.addEventListener('keydown',handleFirstTab);
+  </script>
+</body>
+</html>
